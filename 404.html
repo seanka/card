@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<!-- GitHub shows this page at any depth (/a/b/c), so it loads no other files. -->
+<style>
+  :root { color-scheme: light dark; --bg: #f4f3ef; --text: #1a1a1a; --text-body: #4a4945; --accent: #b93a1a; --accent-pressed: #a1351a; --on-accent: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1e1e1e; --text: #ffffff; --text-body: #c0c0c0; --accent: #f47c5c; --accent-pressed: #f69074; --on-accent: #1e1e1e; }
+  }
+  body {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 48px 16px;
+    background: var(--bg);
+    color: var(--text-body);
+    font: 400 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  h1 { margin: 0 0 8px; color: var(--text); font-size: 1.5rem; line-height: 1.2; }
+  p { margin: 0 0 24px; }
+  a {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 20px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  a:hover, a:active { background: var(--accent-pressed); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>This page doesn't exist</h1>
+  <p>The link may be mistyped or out of date.</p>
+  <!-- card:home -->
+  <a href="/React-Card/">Go to Sean's card</a>
+  <!-- /card:home -->
+</main>
+</body>
+</html>

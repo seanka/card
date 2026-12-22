@@ -1,0 +1,2 @@
+# vCards need CRLF line endings, so Git must not convert them.
+*.vcf -text

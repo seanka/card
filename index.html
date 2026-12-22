@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Text between "card:" comments is written by tools/build.mjs. Edit card.config.mjs or Firestore instead. -->
+<!-- card:head -->
+<title>Sean Kristian Anderson</title>
+<meta name="description" content="iOS Engineer at Fore Coffee in Jakarta. Save my contact or message me.">
+<link rel="canonical" href="https://seanka.github.io/React-Card/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sean Kristian Anderson">
+<meta property="og:title" content="Sean Kristian Anderson">
+<meta property="og:description" content="iOS Engineer at Fore Coffee in Jakarta. Save my contact or message me.">
+<meta property="og:url" content="https://seanka.github.io/React-Card/">
+<meta property="og:image" content="https://seanka.github.io/React-Card/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portrait photo of Sean Kristian Anderson">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /card:head -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  /* Colors are the portfolio's tokens (React-Portfolio-Web, src/styles/tokens.css). */
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f3ef;
+    --surface: #ffffff;
+    --surface-raised: #ebe9e3;
+    --text: #1a1a1a;
+    --text-body: #4a4945;
+    --text-muted: #5c5a55;
+    --accent: #b93a1a;
+    --accent-pressed: #a1351a;
+    --on-accent: #ffffff;
+    --control-border: #85837d;
+    --divider: #e2e0d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1e;
+      --surface: #2a2a2a;
+      --surface-raised: #363636;
+      --text: #ffffff;
+      --text-body: #c0c0c0;
+      --text-muted: #a6a6a6;
+      --accent: #f47c5c;
+      --accent-pressed: #f69074;
+      --on-accent: #1e1e1e;
+      --control-border: #7a7a7a;
+      --divider: #3a3a3a;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    padding: 24px max(16px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .card { max-width: 480px; margin: 0 auto; }
+
+  a {
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Who: the front of the card. The photo wraps under the name when text is very large. */
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  h1 {
+    flex: 1 1 13rem;
+    font-size: clamp(2rem, 10vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  h1 span { display: block; }
+  .photo {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background: var(--surface-raised);
+  }
+  .now { margin-top: 8px; color: var(--accent); font-weight: 500; }
+  .city { margin-top: 4px; color: var(--text-muted); font-size: 0.875rem; font-weight: 500; line-height: 1.4; }
+
+  /* Save my contact: the one filled action. */
+  .save, .portfolio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+  }
+  .save {
+    min-height: 52px;
+    margin-top: 24px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 1.0625rem;
+  }
+  .save svg { flex: none; width: 20px; height: 20px; }
+  .hint {
+    min-height: 1.4em;
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  /* Channels: one link per row. A long handle wraps under its label and never gets cut off. */
+  .channels { margin-top: 16px; border-top: 1px solid var(--divider); }
+  .channels li { border-bottom: 1px solid var(--divider); }
+  .channels a {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    margin: 0 -8px;
+    padding: 8px;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+  .channels svg { width: 24px; height: 24px; }
+  .channels span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; min-width: 0; }
+  .channels b { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .channels i { min-width: 0; color: var(--text-muted); font-size: 0.875rem; font-style: normal; font-weight: 500; overflow-wrap: anywhere; }
+
+  .portfolio {
+    min-height: 48px;
+    margin-top: 24px;
+    border: 1px solid var(--control-border);
+  }
+
+  .save:active { background: var(--accent-pressed); }
+  .channels a:active, .portfolio:active { background: var(--surface-raised); }
+  .channels a:active b { text-decoration-thickness: 2px; }
+  @media (hover: hover) {
+    .save:hover { background: var(--accent-pressed); }
+    .channels a:hover, .portfolio:hover { background: var(--surface-raised); }
+    .channels a:hover b { text-decoration-thickness: 2px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .save, .channels a, .portfolio { transition: background-color 120ms; }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .qr { display: none; }
+
+  @media (min-width: 640px) {
+    body { padding-top: 48px; }
+  }
+
+  /* Desktop: the same content laid out as a landscape card with a real card's proportions. */
+  @media (min-width: 1024px) {
+    body { padding-top: 64px; }
+    .card {
+      display: grid;
+      grid-template-columns: 1fr 328px;
+      gap: 48px;
+      align-items: center;
+      width: 720px;
+      max-width: none;
+      min-height: 454px;
+      padding: 32px;
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .who { flex-direction: column; align-items: flex-start; gap: 24px; }
+    h1 { flex: none; }
+    .photo { order: -1; width: 96px; height: 96px; }
+    .now { margin-top: 16px; }
+    .save { margin-top: 0; }
+  }
+  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    .qr {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 720px;
+      margin: 24px auto 0;
+      color: var(--text-body);
+    }
+    .qr img { width: 120px; height: 120px; border-radius: 12px; background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <!-- card:who -->
+  <header>
+    <div class="who">
+      <h1>Sean Kristian <span>Anderson</span></h1>
+      <img class="photo" src="img/photo.jpg" alt="Portrait photo of Sean Kristian Anderson" width="256" height="256" fetchpriority="high">
+    </div>
+    <p class="now">Now: iOS Engineer at Fore Coffee</p>
+    <p class="city">Based in Jakarta, Indonesia</p>
+  </header>
+  <!-- /card:who -->
+
+  <div>
+    <!-- card:save -->
+    <a class="save" href="sean-kristian-anderson.vcf" download>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="6.5" r="3.5"/><path d="M1.8 17c.5-3.3 3-5 6.2-5s5.7 1.7 6.2 5M16 6v5M13.5 8.5h5"/></svg>
+      Save my contact
+    </a>
+    <!-- /card:save -->
+    <p class="hint" id="hint">Adds my number and email to your contacts.</p>
+
+    <h2 class="sr-only">Other ways to reach me</h2>
+    <!-- card:channels -->
+    <ul class="channels">
+      <li><a href="https://www.linkedin.com/in/seankristian/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b> <i>seankristian</i></span></a></li>
+      <li><a href="https://wa.me/6282117320004?text=Hi%20Sean%2C%20this%20is%20"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span><b>WhatsApp</b> <i>+62 821-1732-0004</i></span></a></li>
+      <li><a href="mailto:and.seanka@gmail.com"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13A1.5 1.5 0 0 1 3.5 4ZM4 7.1V18h16V7.1l-8 5.6-8-5.6ZM18.2 6H5.8l6.2 4.3L18.2 6Z"/></svg><span><b>Email</b> <i>and.seanka@gmail.com</i></span></a></li>
+      <li><a href="https://www.instagram.com/_seanka/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span><b>Instagram</b> <i>@_seanka</i></span></a></li>
+    </ul>
+    <a class="portfolio" href="https://seanka.github.io/React-Portfolio-Web/">See my portfolio</a>
+    <!-- /card:channels -->
+  </div>
+</main>
+
+<aside class="qr" aria-label="Open on your phone">
+  <img src="img/qr.svg" alt="QR code for this page" width="120" height="120" loading="lazy">
+  <p>Scan to open this card on your phone.</p>
+</aside>
+
+<script>
+  // The line under "Save my contact" says what this phone does next. Without JavaScript the
+  // default line stays, and everything else on the page works the same.
+  (function () {
+    var hint = document.getElementById("hint");
+    var ua = navigator.userAgent;
+    // iPads report themselves as Macs, but Macs have no touch screen.
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    // The iPhone contact sheet has a check mark at the top that closes it without saving. The button
+    // that saves is further down, so say where it is.
+    if (ios) hint.textContent = "Next, scroll down to Create New Contact.";
+    else if (/Android/.test(ua)) hint.textContent = "Then open the downloaded file to add me.";
+    if (ios) return;
+    document.querySelector(".save").addEventListener("click", function () {
+      hint.setAttribute("role", "status");
+      setTimeout(function () {
+        hint.textContent = "Nothing opened? Check your downloads.";
+      }, 100);
+    });
+  })();
+</script>
+</body>
+</html>
