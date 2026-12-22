@@ -425,28 +425,28 @@ The city was dropped after testing: with it, "Create New Contact" sat even furth
 
 **Meta and preview tags,** hard-coded early in `<head>` and never injected by script, because preview bots do not run JavaScript (high for iMessage, medium for the rest):
 - `charset utf-8`; `viewport` "width=device-width, initial-scale=1, viewport-fit=cover".
-- Generated between the `card:head` comments: `title` "Sean Kristian Anderson"; `description` and `og:description` "iOS Engineer at Fore Coffee in Jakarta. Save my contact or message me."; `canonical` and `og:url` `https://seanka.github.io/React-Card/`; `og:type` website; `og:site_name` and `og:title` "Sean Kristian Anderson"; `og:image` `https://seanka.github.io/React-Card/img/og.jpg` (absolute) with `og:image:width` 1200, `og:image:height` 630 and `og:image:alt` "Portrait photo of Sean Kristian Anderson"; `twitter:card` summary_large_image.
+- Generated between the `card:head` comments: `title` "Sean Kristian Anderson"; `description` and `og:description` "iOS Engineer at Fore Coffee in Jakarta. Save my contact or message me."; `canonical` and `og:url` `https://seanka.github.io/card/`; `og:type` website; `og:site_name` and `og:title` "Sean Kristian Anderson"; `og:image` `https://seanka.github.io/card/img/og.jpg` (absolute) with `og:image:width` 1200, `og:image:height` 630 and `og:image:alt` "Portrait photo of Sean Kristian Anderson"; `twitter:card` summary_large_image.
 - Outside it: `color-scheme` "light dark", two `theme-color` metas with `media`, `icon` (SVG) and `apple-touch-icon`.
 - One 1200x630 JPEG under 300 KB at an absolute https URL meets WhatsApp, iMessage, LinkedIn and X (medium; Telegram publishes no rules). Refresh LinkedIn's cache with Post Inspector after a change.
 
 ### QR code
 - **Generator:** part of `tools/build.mjs`. Zero dependencies, runs with the Node already on the Mac. It loads the vendored `qrcode-generator` 2.0.4 (MIT, license header kept) and writes `img/qr.svg`. The phone page never loads it, so it adds no page weight (high).
 - **URL:** one variable, `siteUrl` in `card.config.mjs`. It must match the chip exactly.
-- **Encoding:** start at error correction M and boost to the highest level that keeps the same version; `https://seanka.github.io/React-Card/` gives version 3 (29x29) at M, 15% recovery. At 26 mm wide with the border, each square is about 0.7 mm.
+- **Encoding:** start at error correction M and boost to the highest level that keeps the same version; `https://seanka.github.io/card/` gives version 3 (29x29) at M, 15% recovery. At 26 mm wide with the border, each square is about 0.7 mm.
 - **SVG:** one path, white background, 4-module quiet zone, `viewBox` in module units, `shape-rendering="crispEdges"`, so print shows no hairline seams.
 - **Print:** send the SVG, black on white, matte. No logo, no inverted colors, no gradient. At least 20 mm wide plus the quiet zone, about 26 mm in total; 15 mm is the absolute floor (medium). Test from 20 to 30 cm in low light. Printed hint wording, per Apple: "Hold your phone near this card", not "Tap NFC".
 
 ### Hosting and address
-GitHub Pages, deployed from the `main` branch of `seanka/React-Card`. The address is **`https://seanka.github.io/React-Card/`**.
+GitHub Pages, deployed from the `main` branch of `seanka/card`. The address is **`https://seanka.github.io/card/`**.
 
-There's no custom domain yet, so the repository name is part of the address on the chip. GitHub doesn't redirect the old address after a rename, so the repository and the GitHub username have to keep their names once cards are out. Sean chose `React-Card` over `seanka.github.io` on 2026-12-22.
+There's no custom domain yet, so the repository name is part of the address on the chip. GitHub doesn't redirect the old address after a rename, so the repository and the GitHub username have to keep their names once cards are out. Sean chose `card` on 2026-12-22, before anything was published.
 
-**Adding a domain later is safe.** GitHub redirects the `React-Card` address to it, so cards already handed out keep working, and the portfolio isn't affected. The steps are in the README. Ideas (availability not checked): `seanka.dev`, `seanka.me`, `seanka.id`, or `hi.seanka.dev` to keep the bare domain for the portfolio.
+**Adding a domain later is safe.** GitHub redirects the `card` address to it, so cards already handed out keep working, and the portfolio isn't affected. The steps are in the README. Ideas (availability not checked): `seanka.dev`, `seanka.me`, `seanka.id`, or `hi.seanka.dev` to keep the bare domain for the portfolio.
 
 ### The URL on the chip and the NFC test
-**The URL:** one NDEF URI record and nothing else: `https://seanka.github.io/React-Card/`, exactly `siteUrl`, with its capital letters and trailing slash, no query or fragment. Never `http://` (custom domains get no HSTS, so every tap would pay a redirect). A github.io address is fine as long as the GitHub username and repository name never change. The writing app shortens `https://` to one byte by itself. Any NTAG fits it; an NTAG213 holds about 136 characters. The same string goes in the QR, `og:url` and `canonical` (high). If the chip is already locked to another URL, the site has to live at that URL. Do not lock until the checklist passes; a write password (PROT=0, AUTH0=04h) keeps it readable by every phone and still changeable. Store the password safely (high; password-removal problems reported, medium).
+**The URL:** one NDEF URI record and nothing else: `https://seanka.github.io/card/`, exactly `siteUrl`, all lowercase with the trailing slash, no query or fragment. Never `http://` (custom domains get no HSTS, so every tap would pay a redirect). A github.io address is fine as long as the GitHub username and repository name never change. The writing app shortens `https://` to one byte by itself. Any NTAG fits it; an NTAG213 holds about 136 characters. The same string goes in the QR, `og:url` and `canonical` (high). If the chip is already locked to another URL, the site has to live at that URL. Do not lock until the checklist passes; a write password (PROT=0, AUTH0=04h) keeps it readable by every phone and still changeable. Store the password safely (high; password-removal problems reported, medium).
 
-- **Before writing:** the site is live, `curl -sI https://seanka.github.io/React-Card/` shows 200 directly. Write with NXP TagWriter or NFC Tools, then read it back.
+- **Before writing:** the site is live, `curl -sI https://seanka.github.io/card/` shows 200 directly. Write with NXP TagWriter or NFC Tools, then read it back.
 - **iPhone (XS or newer):** screen on, camera and Wallet closed, Airplane mode off. Hold the card to the top back edge for 1 to 2 seconds, tap the banner. Test unlocked and from the lock screen. Check the host in Safari, the contact sheet and "Create New Contact", LinkedIn and Instagram opening their apps, then repeat in Chrome for iPhone. iPhone 7, 8 and X need the NFC reader in Control Center.
 - **Android (a Pixel on 16 or 17 and a Samsung if possible):** NFC on, screen unlocked. Move the card around the middle of the back; the browser opens (Android 17: tap the "open link" notification). Test Chrome and Samsung Internet, and that the downloaded .vcf adds the contact. This flow was not tested on a device here.
 - **Both:** through a phone case; with the camera open (NFC should not fire, the QR should work); the QR from 20 to 30 cm in low light; the link preview in WhatsApp and iMessage. Lock the chip only after both platforms pass.
@@ -460,7 +460,7 @@ Answered by Sean on 2026-12-22.
 | Chip | Rewritable, not locked. Use a write password rather than a permanent lock. |
 | Layout | Option D |
 | Data | The portfolio's Firestore database, through `.env` |
-| GitHub account and repo | `seanka`, `React-Card`. The local folder has the same name. |
+| GitHub account and repo | `seanka`, `card`. The local folder has the same name. |
 | Text | "Now: iOS Engineer at Fore Coffee" and "Based in Jakarta, Indonesia". No "open to iOS roles" line. |
 | Photo | `IMG_9216.jpg` from Firebase Storage, also in the vCard |
 | Channels | LinkedIn, WhatsApp, Email, Instagram, then "See my portfolio". No GitHub row. |

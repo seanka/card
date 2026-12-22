@@ -9,8 +9,8 @@
 
 export default {
   // The exact address written on the NFC chip. Also used for the QR code and link previews.
-  // Keep https://, the capital letters and the final slash.
-  siteUrl: "https://seanka.github.io/React-Card/",
+  // Keep https:// and the final slash.
+  siteUrl: "https://seanka.github.io/card/",
 
   // The portfolio shows "Sean Anderson"; the card and the saved contact use the full name.
   firstName: "Sean Kristian",

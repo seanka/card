@@ -52,9 +52,9 @@ Open http://localhost:4180.
 
 The repository has to be public on GitHub's free plan. The card's address is:
 
-**https://seanka.github.io/React-Card/**
+**https://seanka.github.io/card/**
 
-`siteUrl` in `card.config.mjs` has to match it exactly, capital letters included, because the QR code and link previews use it.
+`siteUrl` in `card.config.mjs` has to match it exactly, because the QR code and link previews use it.
 
 **Don't rename the repository or the GitHub account once cards are out.** The name is part of the address on the chip, and GitHub doesn't redirect the old one.
 
