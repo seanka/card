@@ -1,33 +1,30 @@
 # NFC business card
 
-The page that opens when someone taps my NFC card. Plain HTML and CSS, hosted free on GitHub Pages.
+The page that opens when someone taps my NFC card: **https://seanka.github.io/card/**
 
-My job, city and links come from the same Firestore database as my portfolio. A script copies them into the page, so phones load plain files and never wait for a database.
+Tap the orange card on the page to save my contact. Below it are four ways to reach me and a link to my portfolio. It's plain HTML and CSS, hosted free on GitHub Pages. A script fills in the details before I publish, so phones only load finished files.
 
-## First-time setup
-
-1. Copy the portfolio's `.env.local` into this folder and name it `.env`. Only `VITE_FIREBASE_PROJECT_ID` is used. Git ignores this file.
-2. Install Node 22 or newer. There is nothing else to install.
+The rest of this file is my notes for editing, publishing and testing the card.
 
 ## Edit my details
 
 | To change | Edit |
 |---|---|
-| Job title, company | Firestore, `jobs`: the role with no `end` |
-| City | Firestore, `profile/main`: `location` |
-| Email, LinkedIn, Instagram, WhatsApp number | Firestore, `profile/main`: `links` |
 | Full name, order of the rows, WhatsApp greeting, preview text, portfolio link, site address | `card.config.mjs` |
 | Layout and colors | `index.html` |
+| Photo | The two files under [Change the photo](#change-the-photo) |
 
-After a change in Firestore or `card.config.mjs`, run:
+My job title, city and contact links are kept outside this repository. The script adds them.
+
+After a change, run this with Node 22 or newer, then commit and push:
 
 ```bash
 node tools/build.mjs
 ```
 
-Then commit and push. **A Firestore edit doesn't reach the card until you do this.**
+It needs a private `.env` file that isn't in this repository, so it won't run from a fresh copy.
 
-The script rewrites only the parts of `index.html` and `404.html` between `card:` comments, plus the contact file (`sean-kristian-anderson.vcf`) and `img/qr.svg`. If Firestore can't be reached, it changes nothing.
+The script rewrites only the parts of `index.html` and `404.html` between `card:` comments, plus the contact file (`sean-kristian-anderson.vcf`) and `img/qr.svg`. If anything goes wrong, it stops and changes nothing.
 
 ### Change the photo
 
@@ -36,7 +33,9 @@ Replace these two files, keeping the names and sizes, then run the script again 
 - `img/photo.jpg`: 256 x 256, face and shoulders
 - `img/og.jpg`: 1200 x 630, shown when the link is shared in a chat
 
-## See it on this Mac
+## See it on your computer
+
+This works from a fresh copy, with nothing to install except Python 3:
 
 ```bash
 python3 -m http.server 4180
@@ -46,15 +45,11 @@ Open http://localhost:4180.
 
 ## Deploy
 
-1. Push to `main`.
-2. On GitHub: Settings > Pages > Deploy from a branch > `main`, `/ (root)`.
-3. Wait a minute or two, then open the address shown there. Later changes can take about 10 minutes to appear.
+Push to `main`. GitHub Pages publishes it, and changes can take about 10 minutes to appear.
 
-The repository has to be public on GitHub's free plan. The card's address is:
+This is set in Settings > Pages > Deploy from a branch > `main`, `/ (root)`. The repository has to be public on GitHub's free plan.
 
-**https://seanka.github.io/card/**
-
-`siteUrl` in `card.config.mjs` has to match it exactly, because the QR code and link previews use it.
+`siteUrl` in `card.config.mjs` has to match the address exactly, because the QR code and link previews use it.
 
 **Don't rename the repository or the GitHub account once cards are out.** The name is part of the address on the chip, and GitHub doesn't redirect the old one.
 
