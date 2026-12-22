@@ -1,8 +1,8 @@
 # Design: Sean's NFC card site
 
-**Status:** Option D is built (2026-12-22). It's a calm one-column page that reads like the front of a business card (name, photo, role), with one orange "Save my contact" button and four contact rows. The literal card shape appears only on desktop, where it fits. Sean's answers are in [Decisions](#decisions).
+**Status:** "The card is the button" is built. Sean chose it on 2026-12-22, as option A of a second round of three wireframes, because the first version (Option D) looked too plain. The page opens on an orange card in a real card's proportions that saves the contact when tapped anywhere. Four contact rows and the portfolio link follow. See [Built layout](#built-layout-the-card-is-the-button) and [Decisions](#decisions).
 
-Everything reuses the portfolio's DESIGN.md: tokens, system fonts, the weight-900 name, the accent "Now" line, 16/12/10px radii, no shadows, MOTION 1.
+Everything reuses the portfolio's DESIGN.md: tokens, system fonts, the weight-900 name, the orange accent, 16/12/10px radii, no shadows, MOTION 1.
 
 Phone behaviour marked "high" below was checked against primary sources or tested in the iOS Simulator (iOS 17, 26.5 and 27). Android was checked from Chromium and AOSP source only, not on a device.
 
@@ -244,7 +244,44 @@ Two judges scored each option from 1 to 5: one on phone use (first six rows), on
 - **B's biggest flaw:** the most fragile and hardest to maintain; the fixed 2x2 grid overflows with large text and breaks into an orphan tile the first time a channel changes.
 - **C's biggest flaw:** no fold margin on a 360x560 screen, and a plain desktop with no QR handoff or visible contact details.
 
-## Recommended layout: Option D, card front and calm list
+## Built layout: The card is the button
+
+This replaces Option D below and isn't the first round's Option A, whose card did nothing when tapped. Where the sections under Option D disagree with this one, this one is right.
+
+```
++==================================+
+| Sean Kristian           +------+ |
+| Anderson                | photo| |
+|                         +------+ |
+| iOS Engineer at Fore Coffee      |
+| Jakarta, Indonesia               |
+| +------------------------------+ |
+| |     (+) Save my contact      | |
+| +------------------------------+ |
++======== orange, 1.586:1 =========+
+ ----------------------------------
+ [in] seankristian         LinkedIn
+ ----------------------------------
+ [wa] +62 821-1732-0004    WhatsApp
+ ----------------------------------
+ [@]  and.seanka@gmail.com    Email
+ ----------------------------------
+ [ig] @_seanka            Instagram
+ ----------------------------------
+ See my portfolio
+~~~~ fold (360x560) ~~~~~~~~~~~~~~~~
+```
+
+- **One target:** the Save link stretches over the whole card with `::after`, so a tap on the name or photo saves too. The `h1` stays outside the link, so its accessible name is just "Save my contact". Hover and press turn the whole card `--accent-pressed`, and the focus ring goes around the card in `--text`, because an accent ring would vanish against the fill.
+- **Card size:** the column's width at 1.586:1 (328x207 at 360px, 358x226 at 390px). The ratio is a minimum, so large text makes the card taller and the photo wraps under the name. Nothing is clipped.
+- **Rows:** the handle is the main text and the app name sits on the right. "See my portfolio" is the last row, as an underlined link.
+- **No hint line:** "Next, scroll down to Create New Contact." went because it wasn't clear what it meant. The versions for other phones went with it, so the page has no script.
+- **First screen at 360x560:** the last link ends at y 503.
+- **640 to 1023px:** the same column, 480px wide, centered.
+- **1024px and up:** a 1064px container with the card at 520x328. With a mouse or trackpad, the back of the card (caption and a 168px QR) sits beside it, and the contacts go below in four columns. Touch screens get no QR, so the rows fill the space beside the card.
+- **Dials:** ENERGY 2, RHYTHM 2, MOTION 1. The orange card is the one focal point.
+
+## First version: Option D, card front and calm list
 
 C is the base (highest total, best brand fit, simplest build). Grafts: from A, the card-front composition (name left, photo right) on phones and the QR as the card's back on desktop; from B, the landscape ID-1 card with handles on desktop, the WhatsApp prefill and real fold headroom; from research, an iPhone hint under Save and a static .vcf. Cut: the card on phones, Share, the check-icon success state, container-unit sizing, the 100svh tray, the sticky Save, the pointer-based Save restyle, the About section and the purpose notes (replaced by real handles, which also work when an app or the .vcf fails).
 
@@ -458,10 +495,11 @@ Answered by Sean on 2026-12-22.
 | Topic | Decision |
 |---|---|
 | Chip | Rewritable, not locked. Use a write password rather than a permanent lock. |
-| Layout | Option D |
+| Layout | "The card is the button", option A of the second round. Replaces Option D. |
 | Data | The portfolio's Firestore database, through `.env` |
 | GitHub account and repo | `seanka`, `card`. The local folder has the same name. |
-| Text | "Now: iOS Engineer at Fore Coffee" and "Based in Jakarta, Indonesia". No "open to iOS roles" line. |
+| Text | "iOS Engineer at Fore Coffee" and "Jakarta, Indonesia". No "open to iOS roles" line. |
+| Hint under Save | Removed on every device, because the iPhone wording wasn't clear |
 | Photo | `IMG_9216.jpg` from Firebase Storage, also in the vCard |
 | Channels | LinkedIn, WhatsApp, Email, Instagram, then "See my portfolio". No GitHub row. |
 | Phone number | Shown on the page and saved in the vCard |

@@ -251,14 +251,11 @@ const outputs = {
       meta("twitter:card", "summary_large_image", "name"),
     ],
     who: [
-      `<header>`,
-      `  <div class="who">`,
-      `    <h1>${html(config.firstName)} <span>${html(config.lastName)}</span></h1>`,
-      `    <img class="photo" src="img/photo.jpg" alt="Portrait photo of ${html(fullName)}" width="256" height="256" fetchpriority="high">`,
-      `  </div>`,
-      `  <p class="now">Now: ${html(facts.role)} at ${html(facts.company)}</p>`,
-      `  <p class="city">Based in ${html(facts.location)}</p>`,
+      `<header class="who">`,
+      `  <h1>${html(config.firstName)} <span>${html(config.lastName)}</span></h1>`,
+      `  <img class="photo" src="img/photo.jpg" alt="Portrait photo of ${html(fullName)}" width="256" height="256" fetchpriority="high">`,
       `</header>`,
+      `<p class="role">${html(facts.role)} at ${html(facts.company)}<br>${html(facts.location)}</p>`,
     ],
     save: [
       `<a class="save" href="${VCF}" download>`,
@@ -269,10 +266,10 @@ const outputs = {
     channels: [
       `<ul class="channels">`,
       ...channels.map(
-        (c) => `  <li><a href="${html(c.href)}">${icon(c.type)}<span><b>${c.label}</b> <i>${html(c.handle)}</i></span></a></li>`,
+        (c) => `  <li><a href="${html(c.href)}">${icon(c.type)}<span><b>${html(c.handle)}</b> <i>${c.label}</i></span></a></li>`,
       ),
       `</ul>`,
-      `<a class="portfolio" href="${html(config.portfolioUrl)}">See my portfolio</a>`,
+      `<p class="portfolio"><a href="${html(config.portfolioUrl)}">See my portfolio</a></p>`,
     ],
   }),
   "404.html": fill(read("404.html"), "404.html", {
